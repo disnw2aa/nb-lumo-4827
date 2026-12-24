@@ -7,3 +7,4 @@ Read before every video and check the finished video against it. One line for ea
 | 2026-12-24 | people | new characters | Men looked too dark in outdoor light, though fine in the studio picture | Check skin in the light of the real scene and lighten it there |
 | 2026-12-24 | people | new characters | Several people had the same face and moustache | Change face, age, hair and moustache for each person and compare them side by side |
 | 2026-12-24 | people | new characters | The end of the saree stuck to a raised arm | Attach a loose cloth over the shoulder to the chest and waist only, never to the arm |
+| 2026-12-24 | people | new characters | The collar opening showed a rough zigzag edge of missing skin | Keep the skin under an open collar and look at the neck in a close still |
