@@ -5,15 +5,21 @@ Check this list first. If something here fits the script, use it as it is. If no
 ## people (bones + actions). Body, skin and hair: MakeHuman, CC0. Clothes: our own
 | File | Who | Actions |
 |---|---|---|
-| murugan | worker, dhoti, red turban | crank, guide, lower, walk, ease |
-| kannan | 1914 worker, dhoti, white turban | crank, guide |
-| selvi | woman, saree | pull, idle, walk, ease |
-| karthik | engineer, helmet | press, levers, lower, hello, walk, ease, button, touch, wave |
-| mani | man, lungi | walk, ease, idle |
+| murugan | worker, blue checked shirt, brown pants, red turban | crank, guide, lower, walk, ease |
+| kannan | 1914 worker, cream shirt, tied veshti, white turban | crank, guide, walk, ease |
+| mani | village man, yellow checked shirt, grey pants | walk, ease, idle |
+| karthik | engineer, blue shirt, jeans, yellow helmet | press, levers, lower, hello, walk, ease, button, touch, wave |
+| raja | petrol bunk worker, red shirt, blue pants and cap | show, ease, hello, walk |
+| thatha | grandfather, white shirt, tied veshti, orange towel | idle, hello, wave, walk, ease |
+| selvi | village woman, red saree | pull, idle, walk, ease |
+| meena | young woman, blue-green saree | idle, walk, ease, hello |
+| paatti | grandmother, grey hair, cream saree | idle, walk, ease, hello |
 | kutty | school boy | lookup, hello, ease, idle, wave |
-| thatha | grandfather | idle, wave |
-| raja | petrol bunk worker, red shirt and cap | show, ease, hello |
 | selvam, selvam_shirt | farmer, two looks, always the same look | walk, ease, carry, pour, pushp, crank, pedal, tired, shade, hammer |
+
+Pictures: people/preview.jpg. Rules: skin natural brown to medium brown, decent clothes, veshti tied between the legs (never like a skirt), different people and clothes from video to video. Only selvam always stays the same.
+Not saved yet: sitting, running, climbing. Make them, or a new person, when a script needs it.
+How to make or change a person: make/people (setup.sh once, then NAME.py; ACT=walk,ease NAME.py adds movements). extra.py has shirts, checks, pants, tied veshti and saree colours.
 
 ## nature/nature.glb (one file, parts by name). Own Blender models; tree and bush are scans (Poly Haven, CC0)
 palmA, palmB (close), palmF (far), tree, bush, houseA, houseB (tiled houses), houseC (two floors), tower6 (six floors), hut + hutroof
