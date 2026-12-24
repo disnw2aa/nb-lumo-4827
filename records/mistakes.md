@@ -1,0 +1,9 @@
+# Mistakes list
+Read before every video and check the finished video against it. One line for each lesson.
+
+| Date | Area | Video | What was wrong | Do this instead |
+|---|---|---|---|---|
+| 2026-12-24 | people | new characters | A dhoti hung round both legs like a skirt | Tie the veshti between the legs, or use pants |
+| 2026-12-24 | people | new characters | Men looked too dark in outdoor light, though fine in the studio picture | Check skin in the light of the real scene and lighten it there |
+| 2026-12-24 | people | new characters | Several people had the same face and moustache | Change face, age, hair and moustache for each person and compare them side by side |
+| 2026-12-24 | people | new characters | The end of the saree stuck to a raised arm | Attach a loose cloth over the shoulder to the chest and waist only, never to the arm |
