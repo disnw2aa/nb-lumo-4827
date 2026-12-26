@@ -21,6 +21,7 @@ Pictures: people/preview.jpg. Rules: skin natural brown to medium brown, decent 
 Not saved yet: sitting, running, climbing. Make them, or a new person, when a script needs it.
 How to make or change a person: make/people (setup.sh once, then NAME.py; ACT=walk,ease NAME.py adds movements). extra.py has shirts, checks, pants, tied veshti and saree colours.
 biologist.glb.xz: scientist, brown checked shirt, green pants; actions crawl, ease. MakeHuman CC0
+extra actions, beside the normal files (same person; rename to the plain name in ppl/ to use): kutty_pet (pet, hello, ease; kneels and pets a dog), meena_spread (spread, ease; dosa), paatti_lay (lay, ease; lays a blanket), thatha_sit (sit, ease). MakeHuman CC0
 
 ## nature/nature.glb (one file, parts by name). Own Blender models; tree and bush are scans (Poly Haven, CC0)
 palmA, palmB (close), palmF (far), tree, bush, houseA, houseB (tiled houses), houseC (two floors), tower6 (six floors), hut + hutroof
