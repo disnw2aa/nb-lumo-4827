@@ -59,3 +59,4 @@ dog_remake_worlds.js: snow land, wolf hill, den cut open, igloo, wedding hall, p
 acts.py: new actions crawl, pet, lay, spread, sit; biologist.py: the scientist
 dog_remake_life.js: life.js with wind in grass and leaves, the second props file (props2) and right part sizes
 weaver: scripts for the nest, palm, paddy and birds
+kit: worlds_weaver.js (pond, paddy, nests, snake, birds, thinnai), tale_drawn.js (hand-drawn night scene). To use: cp extra_weaver.json extra.json, rename to extra files and add them in mkshots.py after worlds.js
