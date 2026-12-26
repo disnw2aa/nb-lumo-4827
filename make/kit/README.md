@@ -16,3 +16,5 @@ Living: mani, husky, beast (wolf, wolfpup, fur), bio, person(FX, place, name, ac
 A ready place must not look the same as in the last video: other colours, time of day, things, camera.
 
 Weaver bird set (2026-12-26): worlds_weaver.js = pond, paddySide, field, cutS, evening, nest(knot ring helmet nest cut), colony, thinnai, snake, bird (sit, fly), flyer, rib, carry, eggs, clayL. Use: `cp worlds_weaver.js extra_worlds.js; cp extra_weaver.json extra.json` (scale 4: 1 unit = 25 cm). tale_drawn.js = hand-drawn night tale (canvas): `cp tale_drawn.js tale.js`.
+
+Duck farm set (2026-12-26): worlds_duck.js = land, liner, rim, pondW (water with mirror), ramp, coop, gutter, tank, filt (bio filter), solar, pumpS, meterB, farmHouse, farm(sc, parts), UW (under water), incRoom, incub, batt, hatchE, swarm, larva, tub (duckweed), pan, fenceCut, cutNight, cutDay, coopIn, vayal, curryT, duck / fish / foxA from src/farm.js. Use: `cp worlds_duck.js extra_worlds.js; cp extra_duck.json extra.json`. Units: metres.

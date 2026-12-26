@@ -25,7 +25,8 @@ export async function loadLife(){const L=new GLTFLoader();L.setMeshoptDecoder(Me
   if(!done.has(m)){done.add(m);for(const d of dr)if(d[0].test(n)){dye(m,d[1]);d[2]=1;}}
   if(/^selvam/.test(F)&&/skin/.test(n))m.color.setRGB(1.62,1.56,1.50);else if(/^kutty/.test(F)&&/skin/.test(n))m.color.setRGB(1.5,1.42,1.34);
   if(/hair|brow|lash/i.test(n)){m.transparent=false;m.alphaTest=.35;m.side=T.DoubleSide;m.depthWrite=true;}else if(/mou$/.test(n))o.material=new T.MeshBasicMaterial({color:"#0c0a09",side:T.DoubleSide,name:n});else if(/dhoti|veshti|lungi|saree|pallu|khaki|red/i.test(n))m.side=T.DoubleSide;});
-  for(const d of dr)if(!d[2])throw new Error("cast.json: "+k+" has no part "+d[0]);P[k]=q;}}
+  for(const d of dr)if(!d[2])throw new Error("cast.json: "+k+" has no part "+d[0]);P[k]=q;}if(P.wolf&&P.dogmani)for(const a of P.dogmani.animations)if(!P.wolf.animations.find(b=>b.name===a.name))P.wolf.animations.push(a);}
+/* the wolf borrows the walk of the dog: same bones */const swd0=0;
 let swd=0;const swAll=()=>{if(swd)return;swd=1;for(const k in N)for(const e of N[k])if(/grass|blade|frond|leaves|shrub|weed|plant/.test(e[1].name)||k==='grass')sway(e[1]);};
 export function nat(n,p,x=0,y=0,z=0,ry=0,s=1){swAll();const g=group(p,x,y,z);g.rotation.y=ry;g.scale.setScalar(s);for(const[q,m,M]of N[n]){const o=mesh(q,m,0,0,0,g);o.matrixAutoUpdate=false;o.matrix.copy(M);}return g;}
 /* many copies: list of [x,y,z,ry,scale] */

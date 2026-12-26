@@ -52,6 +52,9 @@ wall_break (wall hit by an iron ball), pour (liquid poured into a jar)
 - mani_dog.glb: Indian country dog Mani, tan, red collar, bones (animals; use with person(), scale .0083, faces +z). Actions: walk (62 cm a cycle), trot (88 cm), standing, sitting, lie, curl (shivering), sleep, pant. Made from "Animated Dog, Shiba Inu" by quander (Sketchfab), CC BY 4.0, changed: credit needed in the description. Script make/animals/mkdog.py
 mani_dog.glb.xz: Mani repaired (paws, whiskers, eyelids in standing and sitting). husky also has liepeek. dog: Animated Dog, Shiba Inu by quander (CC BY), changed
 husky, wolf, wolfpup .glb.xz: same skeleton and actions (lie, liepeek, sleep, walk ...), fur by beast() in worlds.js. dog: Animated Dog, Shiba Inu by quander (CC BY), changed
+d_duck.bin, d_duckling.bin + d_white, d_brown, d_yellow .webp (.xz): white duck, brown duck, yellow duckling with bones, moved by code in kit/src/farm.js (stand, walk, swim, eat, look). Duck: Redhead Duck by Innovation Studio, Sketchfab, CC BY 4.0, changed
+d_fox.glb.xz: red fox, walk and dig by code (foxA). Fox-rigged by freddy1231, Sketchfab, CC BY 4.0, changed
+d_fish.bin + d_fish.webp (.xz): silver pond fish, swims by code. Scan from ffish.asia / floraZia.com, CC0
 
 ## make
 kit: starter kit for every new video, see its README.md
@@ -61,3 +64,5 @@ dog_remake_life.js: life.js with wind in grass and leaves, the second props file
 weaver: scripts for the nest, palm, paddy and birds
 kit: worlds_weaver.js (pond, paddy, nests, snake, birds, thinnai), tale_drawn.js (hand-drawn night scene). To use: cp extra_weaver.json extra.json, rename to extra files and add them in mkshots.py after worlds.js
 kit engine: weaver.js added (birds, rat snake, nests)
+duck: duck3.py, fish.py, foxe.py (make the ducks, fish and fox)
+kit: worlds_duck.js + extra_duck.json (backyard pond farm: black liner, coop, bio filter, solar, rain tank, incubator, battery, fence cut open, under water, coop inside, paddy side)
