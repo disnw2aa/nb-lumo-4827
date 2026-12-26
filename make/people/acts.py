@@ -299,3 +299,15 @@ def sit(ch):
             s.hand(i,q,fwd(sg*.15*k,.555*k+.003*b,.30*k),fwd(-sg*.12,-.22,.95),fwd(-sg,.05,.05),off=(.07,.012));e=s.E['handp'+q];e.location=fwd(sg*.50*k,.65*k,-.25*k);e.keyframe_insert('location',frame=i)
     for q in'LR':s.grip(q,(16,22,14),(0,8,8))
     return s
+def flower(ch):
+    """sitting on something .44 m high and stringing flowers: left hand holds the string in front of the belly, right hand brings a bud, winds the thread round and pulls it tight"""
+    s=Act(ch,72);k=KK(s);R=s.rest['root'].to_3x3();hip=s.hp['L'].z
+    for i in range(73):
+        u=i/72;a=2*math.pi*u*2;b=S(2*math.pi*u*2);w=S(2*math.pi*u);r=s.r.pose.bones['root'];r.location=R.inverted()@fwd(.003*w,.53*k-hip,-.06*k);r.keyframe_insert('location',frame=i)
+        s.spine(i,13+.8*b,1.0*w,2*w);s.head(i,20+1.5*S(2*math.pi*u*2),-4+4*S(2*math.pi*u+.5));pl=max(0,S(a+1.2))
+        for q,sg in(('L',1),('R',-1)):
+            s.foot(i,q,sg*.13*k,(.42 if q=='L' else .36)*k,yaw=sg*10);p=s.E['footp'+q];p.location=fwd(sg*.20*k,.80*k,1.3*k);p.keyframe_insert('location',frame=i)
+            e=s.E['handp'+q];e.location=fwd(sg*.52*k,.62*k,-.20*k);e.keyframe_insert('location',frame=i)
+        s.hand(i,'L',fwd(.055*k,(.86+.004*b)*k,.31*k),fwd(-.70,.05,.70),fwd(-.35,.85,-.30),off=(.09,.0))
+        s.hand(i,'R',fwd((-.060-.035*pl+.022*math.cos(a))*k,(.865+.028*S(a)+.02*pl)*k,(.315+.018*math.cos(a+1))*k),fwd(.72,.0,.66),fwd(.35,.85,-.25),off=(.09,.0))
+    s.grip('L',(30,46,30),(0,14,18));s.grip('R',(28,48,32),(0,16,20));return s
