@@ -36,6 +36,7 @@ dog_remake_props.glb.xz: lantern, fan, sofa, table, vases, roots, frame, clock, 
 
 ## surfaces. Photo surfaces, Poly Haven, CC0. n_ files are the matching bump and shine maps
 concrete, crack, floor, ground, leafy, n_concrete, n_crack, n_ground, n_leafy, n_painted, n_plate, n_rock, n_soil, n_tiles, n_wood, painted, plate, rock, rust, sand, soil, tiles, wood
+snow, asphalt, bark, marble with n_ maps; fir0-2: snowy fir trees as see-through pictures. Poly Haven CC0
 
 ## sky. Poly Haven, CC0
 day, sunset, storm, dawn, dusk (hdr = light, webp = picture), sun.json = sun position in each
