@@ -1,0 +1,16 @@
+import base64,json,subprocess,zlib,glob,os
+def u(p,m):return f"data:{m};base64,"+base64.b64encode(open(p,'rb').read()).decode()
+SK=os.environ.get('SKIES','day dusk storm sunset dawn').split();D='node_modules/@fontsource/';TA="U+0B80-0BFF,U+200C-200D";LA="U+0000-00FF,U+2000-206F,U+20B9"
+F=[]
+if not os.path.exists('channel.json'):raise SystemExit('no channel chosen: ask the user which channel, then run scripts/channel.py use KEY .')
+CJ=json.load(open('cast.json',encoding='utf-8'));CAST={k:({'file':v} if isinstance(v,str) else v) for k,v in CJ['people'].items()};NAME=json.load(open('meta.json',encoding='utf-8'))['name']
+for n,p,w in(("B","baloo-thambi-2",800),("A","anek-tamil",700),("NT","noto-sans-tamil",700),("NT","noto-sans-tamil",800)):
+    for s,r in(("tamil",TA),("latin",LA)):F.append([n,str(w),u(f'{D}{p}/files/{p}-{s}-{w}-normal.woff2','font/woff2'),r])
+A=dict(name=NAME,handle=json.load(open('channel.json',encoding='utf-8'))['handle'],cast=CAST,colors=CJ.get('colors',{}),fonts=F,yt=u('brand/yt_icon.png','image/png'),logo=u('logo_s.png','image/png'),avatar=u('avatar.png','image/png'),audio=u('mix.mp3','audio/mpeg'),img={n:u(f'img/{n}.webp','image/webp') for n in 'fir0 fir1 fir2 snow asphalt bark marble n_snow n_asphalt n_bark n_marble plate rust concrete soil ground rock crack painted wood tiles floor leafy sand n_rock n_ground n_soil n_crack n_painted n_concrete n_wood n_tiles n_leafy n_plate'.split()},end=json.load(open('meta.json'))['end'],kn=json.load(open('cues.json')),dur=json.load(open('cues.json'))[-1][1],glb=u('house.glb','model/gltf-binary'),nature=u('nature.glb','model/gltf-binary'),props2=u('props4.glb','model/gltf-binary'),props=u('props3.glb','model/gltf-binary'),people={k:u(f'ppl/{k}.glb','model/gltf-binary') for k in sorted({v['file'] for v in CAST.values()})},sky={k:u(f'sky/{k}.webp','image/webp') for k in SK},hdr={k:u(f'sky/{k}.hdr','application/octet-stream') for k in SK},sun=json.load(open('sun.json')))
+if os.path.exists("extra.json"):A["x"]={k:u(v,"application/octet-stream") for k,v in json.load(open("extra.json")).items()} # {"name":"file"} -> window.ASSETS.x.name
+subprocess.run("npx esbuild src/main.js --bundle --format=esm --minify --outfile=bundle.js --log-level=warning --alias:three/addons=./node_modules/three/examples/jsm",shell=True,check=True)
+j=open('bundle.js').read().replace('</script','<\\/script')
+src={f.split('/')[-1]:open(f).read() for f in glob.glob('src/*.js') if 'static' not in f and 'card_assets' not in f};src['script.txt']=open('script.txt').read();src['words.json']=open('words.json').read();src['events.py']=open('events.py').read();src['build.py']=open('build.py').read();src['sfx.py']=open('sfx.py').read();src['cast.json']=open('cast.json').read()
+z=base64.b64encode(zlib.compress(json.dumps(src,ensure_ascii=False).encode(),9)).decode()
+h='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+NAME+'</title></head><body>\n<script type="application/octet-stream" id="reel-sources" data-note="base64 zlib json of scene sources, script and timings">'+z+'</script>\n<script>window.ASSETS='+json.dumps(A)+'</script>\n<script type="module">'+j+'</script></body></html>'
+open(NAME+'.html','w').write(h);open('page.html','w').write(h);print(len(h)/1e6,'MB')

@@ -1,0 +1,7 @@
+{"people": {
+  "dogmani": "mani_dog", "husky": "husky", "wolf": "wolf", "wolfpup": "wolfpup", "biologist": {"file": "biologist", "dress": {"nshirt": "#2f6f9e"}},
+  "meena_spread": {"file": "meena_spread", "dress": {"saree|pallu": "#8a2f6b", "blouse": "#d99a2b"}},
+  "paatti_lay": {"file": "paatti_lay", "dress": {"saree|pallu": "#7fa65a"}},
+  "kutty_pet": {"file": "kutty_pet", "dress": {"veshti": "=#d9762b", "khaki": "=#2f4a6b"}},
+  "thatha_sit": "thatha_sit"},
+ "colors": {"#8fc4b4": "#e3b07a", "#2b8f9c": "#b5493a", "#257f8f": "#a23f32"}}

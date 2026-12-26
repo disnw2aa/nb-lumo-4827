@@ -1,5 +1,6 @@
 # Asset list
-Check this list first. If something here fits the script, use it as it is. If not, make it new, check it, save it here and add a line.
+Check this list first. Use what is here and change it for the new video (clothes and colours in cast.json, light, things, layout). Make new only what is missing, check it, save it here and add a line.
+Start of every video: make/kit (README.md there), all ready places, people, animals and things in one work folder. Part names for clothes: `python3 parts.py ppl/FILE.glb`.
 .xz files must be opened first (xz -d). Models are glb with meshopt compression.
 
 ## people (bones + actions). Body, skin and hair: MakeHuman, CC0. Clothes: our own
@@ -21,7 +22,7 @@ Pictures: people/preview.jpg. Rules: skin natural brown to medium brown, decent 
 Not saved yet: sitting, running, climbing. Make them, or a new person, when a script needs it.
 How to make or change a person: make/people (setup.sh once, then NAME.py; ACT=walk,ease NAME.py adds movements). extra.py has shirts, checks, pants, tied veshti and saree colours.
 biologist.glb.xz: scientist, brown checked shirt, green pants; actions crawl, ease. MakeHuman CC0
-extra actions, beside the normal files (same person; rename to the plain name in ppl/ to use): kutty_pet (pet, hello, ease; kneels and pets a dog), meena_spread (spread, ease; dosa), paatti_lay (lay, ease; lays a blanket), thatha_sit (sit, ease). MakeHuman CC0
+extra actions, beside the normal files (same person; use the file name in cast.json): kutty_pet (pet, hello, ease; kneels and pets a dog), meena_spread (spread, ease; dosa), paatti_lay (lay, ease; lays a blanket), thatha_sit (sit, ease). MakeHuman CC0
 
 ## nature/nature.glb (one file, parts by name). Own Blender models; tree and bush are scans (Poly Haven, CC0)
 palmA, palmB (close), palmF (far), tree, bush, houseA, houseB (tiled houses), houseC (two floors), tower6 (six floors), hut + hutroof
@@ -46,10 +47,11 @@ wall_break (wall hit by an iron ball), pour (liquid poured into a jar)
 
 ## animals
 - mani_dog.glb: Indian country dog Mani, tan, red collar, bones (animals; use with person(), scale .0083, faces +z). Actions: walk (62 cm a cycle), trot (88 cm), standing, sitting, lie, curl (shivering), sleep, pant. Made from "Animated Dog, Shiba Inu" by quander (Sketchfab), CC BY 4.0, changed: credit needed in the description. Script make/animals/mkdog.py
-mani_dog.glb.xz: Mani repaired (paws, whiskers, eyelids in standing and sitting), new actions peek, liepeek. dog: Animated Dog, Shiba Inu by quander (CC BY), changed
+mani_dog.glb.xz: Mani repaired (paws, whiskers, eyelids in standing and sitting). husky also has liepeek. dog: Animated Dog, Shiba Inu by quander (CC BY), changed
 husky, wolf, wolfpup .glb.xz: same skeleton and actions (lie, liepeek, sleep, walk ...), fur by beast() in worlds.js. dog: Animated Dog, Shiba Inu by quander (CC BY), changed
 
 ## make
+kit: starter kit for every new video, see its README.md
 dog_remake_worlds.js: snow land, wolf hill, den cut open, igloo, wedding hall, porch, family home, street, banyan, straw; mkdog.py: makes Mani, husky, wolf, pup
 acts.py: new actions crawl, pet, lay, spread, sit; biologist.py: the scientist
 dog_remake_life.js: life.js with wind in grass and leaves, the second props file (props2) and right part sizes

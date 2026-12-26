@@ -1,0 +1,16 @@
+# Starter kit: the engine with all ready places, people, animals and things
+Start a new video from here, never from an empty folder: `bash scripts/start_video.sh WORK CHANNEL` (in the skill) puts this kit, all models and the channel logo in WORK and installs what is needed.
+
+| File | What to do with it |
+|---|---|
+| cast.json | who is in the video and their clothes: `"kutty_pet": {"file": "kutty_pet", "dress": {"veshti": "#d9762b"}}`. Left = part of a material name (listed in LIST.md or by `python3 parts.py ppl/FILE.glb`), right = new colour ("#hex" keeps folds, checks and borders, "=#hex" is one plain colour). The same file can stand twice under two names with other clothes. "colors": {"old hex": "new hex"} changes walls, roofs, floors and wood everywhere |
+| worlds.js | the ready places. Change light, things and layout here for the new story; add new places here |
+| head.js | text boards (tx), camera moves, blanket, straw, puddle, damp, wind |
+| s1.js | the shots. The ones in it are only a demo of every place: delete them and write the shots of the new script |
+| camfix.js | cameras changed after check_camera.js |
+| meta.json, cues.json, words.json, script.txt, events.py | name and length, time map, word times, script, sounds of the new video |
+
+Build: `python3 mkshots.py && python3 sync.py && python3 build.py`, look: `bash r.sh out .4 6 "1 4 7" 300`.
+Places: snowS (snowH, nestH), wolfHill, tunnel, denCut + denSky, iglooS, hallS (wedding hall) + candle, porchS + porchHut, homeS + dogBed, kitchenS (dosa), hayG + cow, streetS, banyanS, yard2, macro (giant straw), dayS, hot, stormS, nightSky, sky(day sunset storm dawn dusk).
+Living: mani, husky, beast (wolf, wolfpup, fur), bio, person(FX, place, name, action, x, y, z, turn, {options}).
+A ready place must not look the same as in the last video: other colours, time of day, things, camera.
