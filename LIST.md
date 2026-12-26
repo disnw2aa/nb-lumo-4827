@@ -58,3 +58,4 @@ kit: starter kit for every new video, see its README.md
 dog_remake_worlds.js: snow land, wolf hill, den cut open, igloo, wedding hall, porch, family home, street, banyan, straw; mkdog.py: makes Mani, husky, wolf, pup
 acts.py: new actions crawl, pet, lay, spread, sit; biologist.py: the scientist
 dog_remake_life.js: life.js with wind in grass and leaves, the second props file (props2) and right part sizes
+weaver: scripts for the nest, palm, paddy and birds
