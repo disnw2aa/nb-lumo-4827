@@ -240,3 +240,62 @@ def show(ch):
         a=fwd(-.1,-1,.16).lerp(fwd(.88,.55,.25),e);kk=fwd(-.12,.05,1).lerp(fwd(-.35,.25,.9),e);s.hand(i,'L',p,a,kk,off=(.0,0));arm(s,i,'R',3+2*b,L=.985,out=.035,off=(rx,0,0))
         for q,sg in(('L',1),('R',-1)):s.foot(i,q,sg*.105*k,(.05 if q=='L' else -.03)*k,yaw=sg*(13 if q=='L' else 8))
     s.grip('L',(-2,3,2),(0,3,3));s.grip('R',(24,32,20),(0,8,10));return s
+
+def crawl(ch):
+    """crawling on hands and knees, forward = +z, 30 frames a loop, about .52 m (times k) a loop. Move the person that far. Hips at z=0"""
+    s=Act(ch,30);k=KK(s);St=.52*k;w=.62;hip=s.hp['L'].z;R=s.rest['root'].to_3x3()
+    for i in range(31):
+        u=i/30;c=math.cos(2*math.pi*u);a=math.radians(66)
+        b=s.r.pose.bones['root'];b.location=R.inverted()@fwd(.018*k*c,.50*k-hip+.008*k*math.cos(4*math.pi*u),0);b.keyframe_insert('location',frame=i)
+        q0=M.Rotation(a,3,'X')@M.Rotation(math.radians(4*c),3,'Z');b.rotation_quaternion=(R.inverted()@q0@R).to_quaternion();b.keyframe_insert('rotation_quaternion',frame=i)
+        s.spine(i,10+2*math.cos(4*math.pi*u),2.5*c,3*c);s.head(i,-46+3*math.cos(4*math.pi*u),4*c)
+        for q,sg in(('L',1),('R',-1)):
+            def ph(o):
+                p=(u+o)%1
+                if p<w:return St*w*(.5-p/w)*1.0,0
+                v=(p-w)/(1-w);e=v*v*(3-2*v);return St*w*(-.5+e),S(math.pi*v)
+            z,l=ph(0 if sg>0 else .5);zz,ll=ph(.5 if sg>0 else 0)
+            s.foot(i,q,sg*.12*k,-.42*k+zz,lift=.035*k+.03*k*ll,yaw=sg*4,roll=82);p=s.E['footp'+q];p.location=fwd(sg*.16*k,-.10*k,.35*k+zz);p.keyframe_insert('location',frame=i)
+            s.hand(i,q,fwd(sg*.19*k,.035*k+.07*k*l,.60*k+z),fwd(-sg*.05,-.06+.25*l,1),fwd(-sg,0,0),off=(.06,.0));e=s.E['handp'+q];e.location=fwd(sg*.55*k,.45*k,.15*k);e.keyframe_insert('location',frame=i)
+    for q in'LR':s.grip(q,(4,6,4),(0,2,2))
+    return s
+
+def kneel_(s,i,k,lean=0,down=0):
+    R=s.rest['root'].to_3x3();hip=s.hp['L'].z;b=s.r.pose.bones['root'];b.location=R.inverted()@fwd(0,(.47-down)*k-hip,.0);b.keyframe_insert('location',frame=i)
+    for q,sg in(('L',1),('R',-1)):
+        s.foot(i,q,sg*.12*k,-.40*k,lift=.03*k,yaw=sg*4,roll=80);p=s.E['footp'+q];p.location=fwd(sg*.18*k,.02*k,.75*k);p.keyframe_insert('location',frame=i)
+def pet(ch):
+    """kneeling, stroking an animal in front: right palm runs from (-.02,.50,.30) to (-.02,.46,.58) and back, looks down at it"""
+    s=Act(ch,60);k=KK(s)
+    for i in range(61):
+        u=i/60;e=.5-.5*math.cos(2*math.pi*u*2);b=S(2*math.pi*u);kneel_(s,i,k);s.spine(i,16+4*e);s.head(i,16+2*b,5*b)
+        s.hand(i,'R',fwd(-.03*k,(.52-.05*e+.03*max(0,-S(2*math.pi*u*2)))*k,(.32+.24*e)*k),fwd(.12,-.18,1),fwd(1,.05,.05),off=(.07,.01))
+        s.hand(i,'L',fwd(.17*k,.40*k,.20*k),fwd(-.25,-.55,.8),fwd(-.8,.2,.3),off=(.07,.01))
+    s.grip('R',(10,14,8),(0,6,6));s.grip('L',(16,20,12),(0,6,6));return s
+def lay(ch):
+    """once: bends down and lays a cloth on something low in front, then comes up a little"""
+    s=Act(ch,60);k=KK(s)
+    for i in range(61):
+        u=i/60;e=sst(.05,.5,u)-.45*sst(.72,1,u);b=S(2*math.pi*u);s.root(i,fwd(0,(-.03-.13*e)*k,(-.10*e)*k));s.spine(i,8+50*e);s.head(i,10-8*e,4*b)
+        for q,sg in(('L',1),('R',-1)):
+            s.foot(i,q,sg*.13*k,(.10 if q=='L' else -.12)*k,yaw=sg*8);s.hand(i,q,fwd(sg*(.26+.04*e)*k,(1.02-.50*e)*k,(.36+.20*e)*k),fwd(-sg*.1,-.55-.2*e,.75),fwd(-sg,.1,.05),off=(.08,.012))
+    for q in'LR':s.grip(q,(34,40,26),(0,16,18))
+    return s
+def spread(ch):
+    """cooking: right hand turns a ladle in circles over a flat pan at (0,.92,.46), left hand on the edge of the table"""
+    s=Act(ch,48);k=KK(s)
+    for i in range(49):
+        u=i/48;a=2*math.pi*u*2;b=S(2*math.pi*u);stand(s,i,.01*b);s.root(i,fwd(.01*b,-.03,.02));s.spine(i,12+1.2*b,0,-3*math.cos(a));s.head(i,22+1.5*b,3*b)
+        s.hand(i,'R',fwd((-.03+.07*math.cos(a))*k,1.02*k,(.44+.06*S(a))*k),fwd(.25,-.45,.85),fwd(.9,.35,.05),off=(.085,.02));s.hand(i,'L',fwd(.24*k,.93*k,.34*k),fwd(-.15,-.35,.9),fwd(-.95,.1,.1),off=(.08,.012))
+    s.grip('R',(50,56,38),(0,20,22));s.grip('L',(14,18,10),(0,6,6));return s
+def sit(ch):
+    """sitting on something .44 m high (front edge at z=.10), hands on the knees, looking round"""
+    s=Act(ch,144);k=KK(s);R=s.rest['root'].to_3x3();hip=s.hp['L'].z
+    for i in range(145):
+        u=i/144;b=S(2*math.pi*u*4);w=S(2*math.pi*u);r=s.r.pose.bones['root'];r.location=R.inverted()@fwd(.004*w,.53*k-hip,-.06*k);r.keyframe_insert('location',frame=i)
+        s.spine(i,9+.9*b,1.2*w,3*w);s.head(i,-2+1.5*S(2*math.pi*u*2),16*S(2*math.pi*u+.5))
+        for q,sg in(('L',1),('R',-1)):
+            s.foot(i,q,sg*.13*k,(.42 if q=='L' else .36)*k,yaw=sg*10);p=s.E['footp'+q];p.location=fwd(sg*.20*k,.80*k,1.3*k);p.keyframe_insert('location',frame=i)
+            s.hand(i,q,fwd(sg*.15*k,.555*k+.003*b,.30*k),fwd(-sg*.12,-.22,.95),fwd(-sg,.05,.05),off=(.07,.012));e=s.E['handp'+q];e.location=fwd(sg*.50*k,.65*k,-.25*k);e.keyframe_insert('location',frame=i)
+    for q in'LR':s.grip(q,(16,22,14),(0,8,8))
+    return s
