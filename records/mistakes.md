@@ -21,3 +21,4 @@ Read before every video and check the finished video against it. One line for ea
 | 2026-12-26 | place | Dog house remake | a light box shadow made a hard-edged patch on snow and on the floor of rooms | walls, ceilings and far ground must not throw or take that shadow; look at the floor in the first stills |
 | 2026-12-26 | animals | Dog house remake | very close view of a curled furry animal became an unclear blob | show the whole animal with its face or ear readable, about 1.8 m away, and test views from all sides first |
 | 2026-12-26 | script | Weaver bird nest | Too many short lines jumping between subjects near the end made four places stay only 3 to 4 s | While writing, keep neighbouring lines in one place for at least 4 s and check places before the audio |
+| 2026-12-26 | objects | Weaver bird nest | The nest tube was closed at the bottom, so the door the script talks about was missing | Look straight into every opening the script names in an early still |
