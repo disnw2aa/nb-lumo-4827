@@ -42,3 +42,4 @@ wall_break (wall hit by an iron ball), pour (liquid poured into a jar)
 
 ## animals
 - mani_dog.glb: Indian country dog Mani, tan, red collar, bones (animals; use with person(), scale .0083, faces +z). Actions: walk (62 cm a cycle), trot (88 cm), standing, sitting, lie, curl (shivering), sleep, pant. Made from "Animated Dog, Shiba Inu" by quander (Sketchfab), CC BY 4.0, changed: credit needed in the description. Script make/animals/mkdog.py
+mani_dog.glb.xz: Mani repaired (paws, whiskers, eyelids in standing and sitting), new actions peek, liepeek. dog: Animated Dog, Shiba Inu by quander (CC BY), changed
