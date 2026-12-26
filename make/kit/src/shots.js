@@ -1,6 +1,6 @@
 import {T,PI,V,lerp,clamp,sm,rng,stone,std,mesh,group,box,inst,lathe,ctex,tex,RB as RB2} from "./lib.js";
 import {mergeVertices} from "three/addons/utils/BufferGeometryUtils.js";
-import {wisp} from "./steam.js";import {TM,SKY,mk,mki,mat,sky} from "./world.js";import {nat,natMany,person,hgt,natGeo} from "./life.js";
+import {part,many,nest,nests,leaf,palmyra,farPalms,paddy,bird,snake,BEAK} from "./weaver.js";import {wisp} from "./steam.js";import {TM,SKY,mk,mki,mat,sky,sea} from "./world.js";import {nat,natMany,person,hgt,natGeo} from "./life.js";
 export const FX=[],IMG={};export {TM};
 const E=(a,b,t)=>sm(a,b,t),out=(a,b,t)=>1-Math.pow(1-clamp((t-a)/(b-a)),3),fall=(a,b,t)=>Math.pow(clamp((t-a)/(b-a)),2);
 const Y=V(0,1,0),fx=f=>FX.push(f);
