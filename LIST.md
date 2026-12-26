@@ -20,6 +20,7 @@ Check this list first. If something here fits the script, use it as it is. If no
 Pictures: people/preview.jpg. Rules: skin natural brown to medium brown, decent clothes, veshti tied between the legs (never like a skirt), different people and clothes from video to video. Only selvam always stays the same.
 Not saved yet: sitting, running, climbing. Make them, or a new person, when a script needs it.
 How to make or change a person: make/people (setup.sh once, then NAME.py; ACT=walk,ease NAME.py adds movements). extra.py has shirts, checks, pants, tied veshti and saree colours.
+biologist.glb.xz: scientist, brown checked shirt, green pants; actions crawl, ease. MakeHuman CC0
 
 ## nature/nature.glb (one file, parts by name). Own Blender models; tree and bush are scans (Poly Haven, CC0)
 palmA, palmB (close), palmF (far), tree, bush, houseA, houseB (tiled houses), houseC (two floors), tower6 (six floors), hut + hutroof
