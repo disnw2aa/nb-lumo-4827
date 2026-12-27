@@ -311,3 +311,40 @@ def flower(ch):
         s.hand(i,'L',fwd(.055*k,(.86+.004*b)*k,.31*k),fwd(-.70,.05,.70),fwd(-.35,.85,-.30),off=(.09,.0))
         s.hand(i,'R',fwd((-.060-.035*pl+.022*math.cos(a))*k,(.865+.028*S(a)+.02*pl)*k,(.315+.018*math.cos(a+1))*k),fwd(.72,.0,.66),fwd(.35,.85,-.25),off=(.09,.0))
     s.grip('L',(30,46,30),(0,14,18));s.grip('R',(28,48,32),(0,16,20));return s
+# ───── tractor driver. Person stands at (0,.63,-.72) of the tractor: seat .44 m high, steering wheel centre (0,.705,.685) radius .185, tilted 25 degrees
+def _seat(s,i,u,k,lean=11):
+    R=s.rest['root'].to_3x3();hip=s.hp['L'].z;b=S(2*math.pi*u*4);w=S(2*math.pi*u);r=s.r.pose.bones['root'];r.location=R.inverted()@fwd(.006*w,(.535+.006*b)*k-hip,.07*k);r.keyframe_insert('location',frame=i)
+    for q,sg in(('L',1),('R',-1)):
+        s.foot(i,q,sg*.25,.52 if q=='L' else .50,lift=.05,yaw=sg*8,roll=-14);p=s.E['footp'+q];p.location=fwd(sg*.42,.95,1.4);p.keyframe_insert('location',frame=i)
+def _rim(s,i,q,sg,th,back=.50):
+    c=(0,.705,.685);r=.188;a=back;x=sg*math.cos(a);f=-S(a);ct,st=math.cos(th),S(th);X=x*ct-f*st*1.0;F=f*ct+x*st;p=(X*r,c[1]+F*r*.4226,c[2]+F*r*.906);t=(-F,X) # tangent
+    tx,tf=(t if sg>0 else (-t[0],-t[1]));sgn=1
+    s.hand(i,q,fwd(p[0]+sg*.004,p[1]+.004,p[2]),fwd(-sg*.62,-.42,.66),fwd(-F*sg,(X*sg)*.4226,(X*sg)*.906),off=(.082,.020))
+    e=s.E['handp'+q];e.location=fwd(sg*.62,.45,.0);e.keyframe_insert('location',frame=i)
+def drive(ch):
+    """driving: both hands on the wheel, small corrections (th = 14 degrees * sin 2 pi u), body moves with the ground"""
+    s=Act(ch,96);k=KK(s)
+    for i in range(97):
+        u=i/96;w=S(2*math.pi*u);b=S(2*math.pi*u*4);_seat(s,i,u,k);s.spine(i,20+1.2*b,1.6*w,2*w);s.head(i,-14+1.5*S(4*math.pi*u),9*S(2*math.pi*u+.6))
+        for q,sg in(('L',1),('R',-1)):_rim(s,i,q,sg,math.radians(14)*w)
+    for q in'LR':s.grip(q,(58,64,42),(0,24,26))
+    return s
+def drivelev(ch):
+    """once: right hand pulls the lift lever beside the seat (knob from (-.37,.60,.20) to (-.37,.56,-.02)), looks back"""
+    s=Act(ch,48);k=KK(s)
+    for i in range(49):
+        u=i/48;e=sst(.18,.62,u);b=S(2*math.pi*u*2);_seat(s,i,u,k);s.spine(i,17-6*e,3,-8-10*e);s.head(i,-2-6*e,-14-32*e);_rim(s,i,'L',1,0)
+        s.hand(i,'R',fwd(-.37,.605-.045*e,.20-.22*e),fwd(-.05,-.62,.78),fwd(.94,.05,.06),off=(.08,.015));q=s.E['handpR'];q.location=fwd(-.85,.75,-.45);q.keyframe_insert('location',frame=i)
+    s.grip('L',(58,64,42),(0,24,26));s.grip('R',(52,58,38),(0,22,24));return s
+def laugh(ch):
+    """laughing: left hand on the belly, right hand points at the thing ahead, shoulders shake, head goes back"""
+    s=Act(ch,96);k=KK(s)
+    for i in range(97):
+        u=i/96;w=S(2*math.pi*u);env=.5+.5*S(2*math.pi*u-1.2);h=S(2*math.pi*u*12)*(.35+.65*env);stand(s,i,.012*w);s.root(i,fwd(.012*w,-.02+.004*h,0));s.spine(i,2-9*env+1.8*h,-2*w,4*w);s.head(i,-4-11*env+2.0*h,-6+7*w)
+        s.hand(i,'L',fwd(.05*k,1.02*k+.006*h,.155*k-.02*env),fwd(-.86,.06,.30),fwd(.05,.98,.1),off=(.08,.014));e=s.E['handpL'];e.location=fwd(.62*k,.95*k,-.10);e.keyframe_insert('location',frame=i)
+        s.hand(i,'R',fwd(-.20*k,(1.24+.03*env)*k+.010*h,(.50-.03*env)*k),fwd(.12,.02,.98),fwd(.30,.92,0),off=(.085,.0));e=s.E['handpR'];e.location=fwd(-.62*k,.92*k,-.05);e.keyframe_insert('location',frame=i)
+    s.grip('L',(16,22,14),(0,8,8));s.grip('R',(66,72,50),(0,22,24))
+    for j,d in enumerate((4,6,4)):
+        b=s.r.pose.bones[f'finger2-{j+1}.R'];b.rotation_quaternion=M.Rotation(math.radians(d),3,'X').to_quaternion()
+        for f in(0,96):b.keyframe_insert('rotation_quaternion',frame=f)
+    return s
