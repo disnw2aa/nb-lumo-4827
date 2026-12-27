@@ -28,3 +28,4 @@ Read before every video and check the finished video against it. One line for ea
 | 2026-12-27 | animals | Duck egg farm | duckling looked like two balls, with a fold at the neck like an ear | look at small animals from the side in a close-up; smooth the neck of the model (make/duck/baby_smooth.py) |
 | 2026-12-27 | animals | Duck egg farm | fox eyes glowed like headlights | night eyes of an animal are small, dim discs; the face stays visible |
 | 2026-12-27 | animals | Duck egg farm | duckling hidden under the nest poked through the straw before hatching | hide or shrink the animal inside the egg until the shell opens; view stills every 0.1-0.2 s while it hatches |
+| 2026-12-27 | text | Duck egg farm | moving camera carried a number under the channel name, and a label line pointed off the screen | in shots with a moving camera check every label and in-scene number at start, middle and end; no pointer line to a part that leaves the picture |
