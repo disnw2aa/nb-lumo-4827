@@ -72,3 +72,4 @@ kit: worlds_duck.js + extra_duck.json (backyard pond farm: black liner, coop, bi
 weaver v2: nest script with building order
 kit: worlds_weaver.js v2
 weaver.js v2: feathers, gripping legs, building nest
+shots.js: duck, tractor and weaver links together again
