@@ -31,6 +31,7 @@ palmA, palmB (close), palmF (far), tree, bush, houseA, houseB (tiled houses), ho
 
 ## machines/borewell.glb (one file, parts by name). Own Blender models
 drilling lorry (rig, mast, jacks, wheels whS and whD), drill bit, submersible pump and motor whole and cut open, impeller, rotor, ground motor pump (mono), tripod, control panel, two-floor house (homeB, homeF, homeI, homeS), flats, water tank, tap, shower, pot, coconut whole and cut
+tr.glb.xz: red farm tractor in parts (body, bonnet, seat, steering wheel, mudguards, rims, lift arms and rods). Weathered Tractor by Dmitriy Korotkov, Sketchfab, CC BY 4.0, changed
 
 ## props/props.glb (one file, parts by name). Scans, Poly Haven, CC0
 aircon, brasspot, cement, chair, crate, jerry (jerrycan), lifebuoy (has real writing: blur or cover it), peri (flowering plant), pottedB, scgrass, shrub, stoneA, stoneB, tyreold, weed
