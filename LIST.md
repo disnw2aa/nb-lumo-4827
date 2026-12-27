@@ -69,3 +69,4 @@ kit: worlds_weaver.js (pond, paddy, nests, snake, birds, thinnai), tale_drawn.js
 kit engine: weaver.js added (birds, rat snake, nests)
 duck: duck3.py, fish.py, foxe.py (make the ducks, fish and fox)
 kit: worlds_duck.js + extra_duck.json (backyard pond farm: black liner, coop, bio filter, solar, rain tank, incubator, battery, fence cut open, under water, coop inside, paddy side)
+weaver v2: nest script with building order

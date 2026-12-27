@@ -86,7 +86,37 @@ def strap(p):
     return d
 sv,st,sn=surf(strap,(-.15,-.65,-.5),(.15,.15,.5),.022);sf=fibres(strap,sv,st,650,.2,.007,.003,G,lambda p:np.where(R.random(len(p))<.7,R.normal(0,.35,len(p)),1.2),loose=.05)
 cl=lambda d:{k:d[k] for k in d if d[k] is not None}
-parts['hel_fib']=join([dict(v=hv-hn*.012,f=ht,n=hn,c=fcol(hv,'#8a6c30')),cl(hf),dict(v=iv-in_*.006,f=it,n=in_,c=fcol(iv,'#4b3a1c')),cl(hi_),dict(v=sv-sn*.006,f=st,n=sn,c=fcol(sv,'#7a6630')),cl(sf)])
+# ── one nest that can be woven strip by strip: every strip has a time (key) 0..2
+def ringf(p):
+    A=[np.array([0,.02+(.84 if np.cos(a)>0 else .42)*np.cos(a),.372*np.sin(a)]) for a in np.linspace(0,2*np.pi,33)];d=None
+    for a,b in zip(A,A[1:]):
+        q=rc(p,a,b,.030,.030);d=q if d is None else smin(d,q,.02)
+    return d
+def key(c):
+    x,y=c[:,0],c[:,1];k=.30+.70*np.clip((np.abs(x)-.0)/.52,0,1);k=np.where(y>.86,.02+.10*(2.05-y)/1.2,k)
+    lim=-.02+.05*np.sin(np.arctan2(c[:,2],x)*5);lo_=1.02+.5*np.clip((lim-y)/.48,0,1);lo_=np.where(y<-.5,1.52+.46*np.clip((-.5-y)/1.35,0,1),lo_)
+    return np.where(y<lim,lo_,k)
+def rkey(c):return .125+.165*np.clip((.86-c[:,1])/1.28,0,1)
+P_=[]
+def addk(d,k):d=cl(d);P_.append((d,k))
+def cen(d):return d['v'][d['f']].mean(1)
+def fkey(d,N,seg,fn,jit=.03):  # one key for a whole strip
+    nv=(seg+1)*2;c=d['v'].reshape(N,nv,3)[:,nv//2-1];k=fn(c)+R.uniform(0,jit,N);fi=d['f'][:,0]//nv;return k[fi]
+N1=9000;b1=fibres(outer,v,t,N1,.42,.0068,.003,G+['#7f9a40','#93aa50'],dirs,seg=6,loose=.03);kk=fkey(b1,N1,6,key)
+okm=(cen(b1)[:,1]>-1.84)&~((cen(b1)[:,1]<-1.70)&(np.hypot(cen(b1)[:,0]-.31,cen(b1)[:,2])<.135));b1=cl(b1);b1['f']=b1['f'][okm];addk(b1,kk[okm])
+bs=dict(v=v-n*.012,f=t,n=n,c=fcol(v,'#8a6c30'));addk(bs,key(cen(bs))+.045)
+rv,rt,rn=surf(ringf,(-.12,-.52,-.5),(.12,1.0,.5),.022);rs=dict(v=rv-rn*.005,f=rt,n=rn,c=fcol(rv,'#8a6c30'));addk(rs,rkey(cen(rs))+.012)
+N2=1100;rf=fibres(ringf,rv,rt,N2,.30,.0066,.003,G,lambda p:np.where(R.random(len(p))<.6,R.normal(0,.4,len(p)),1.3+R.normal(0,.3,len(p))),seg=6,loose=.04);addk(rf,fkey(rf,N2,6,rkey,.01))
+iv,it,in_=surf(def_in,lo,hi,.045,lambda c:c[:,1]>.0,True);ii_=dict(v=iv-in_*.006,f=it,n=in_,c=fcol(iv,'#4b3a1c'));addk(ii_,key(cen(ii_))+.05)
+N3=1700;f3=fibres(def_in,iv,it,N3,.25,.0085,.002,B,dirs,sgn=-1,seg=5);addk(f3,fkey(f3,N3,5,lambda c:np.maximum(.31,key(c)))+.03)
+J=join([{**d,'k':k} if 0 else d for d,k in P_]);K=np.concatenate([k for _,k in P_]);o_=np.argsort(K,kind='stable');F=J['f'][o_].astype('<u4');K=K[o_]
+S=np.searchsorted(K,np.linspace(0,2.1,421)).astype('<u4')  # how many triangles are there at each time
+pv=np.round(J['v']*15000).astype('<i2');nv_=np.round(J['n']*127).astype('i1');cv_=np.round(np.clip(J['c'],0,1)**.5*255).astype('u1');n0=len(pv)
+import struct as st
+open('bld.bin','wb').write(st.pack('<4I',n0,len(F),len(S),0)+np.c_[pv,np.zeros(n0,'<i2')].astype('<i2').tobytes()+np.c_[nv_,np.zeros(n0,'i1')].astype('i1').tobytes()+np.c_[cv_,np.full(n0,255)].astype('u1').tobytes()+F.tobytes()+S.tobytes())
+print('build',n0,len(F))
+# inside of the door: strips all round, seen from below
+mt=ti[vi[ti].mean(1)[:,1]<-.95];mo=fibres(inner,vi,mt,1500,.24,.0068,.002,B,dirs,sgn=-1,seg=5);mo=cutf(mo,lambda c:c[:,1]<-1.0);parts['mouth_in']=compact(mo)
 # face of the cut wall: layered straw in the plane z=0
 h=.008;X,Y=np.meshgrid(np.arange(-.66,.62,h),np.arange(-1.76,2.05,h),indexing='ij');p=np.stack([X,Y,0*X],-1);q=p+np.array([h/2,h/2,0]);ok=(outer(q)<.004)&(inner(q)>-.004);i,j=np.where(ok);nx,ny=X.shape;ii=i*ny+j;ok2=(i<nx-1)&(j<ny-1);ii=ii[ok2]
 do=outer(p)[...,None];ly=.62+.38*np.sin(do*260+3*np.sin(Y*9)[...,None]+2*np.sin(X*13)[...,None]);c=(lin('#dcb869')*ly).reshape(-1,3)
@@ -95,13 +125,4 @@ pp=p[ok];k=R.integers(0,len(pp),2600);P0=pp[k];g=grad(outer,P0);g[:,2]=0;g/=np.l
 bow=g*L_*.0;V=np.stack([P0-t2*L_-g*w+z,P0-t2*L_+g*w+z,P0+t2*L_-g*w*.4+z,P0+t2*L_+g*w*.4+z],1);m=(inner(V[:,2]*[1,1,0])>0)&(inner(V[:,0]*[1,1,0])>0)&(outer(V[:,2]*[1,1,0])<.01)&(outer(V[:,0]*[1,1,0])<.01);V=V[m];n=len(V);a=np.arange(n)*4
 cc=np.repeat((np.array([lin(x) for x in ['#e3c986','#c9a65c','#a88546','#f0dca0','#8f6f38']])[R.integers(0,5,n)])[:,None],4,1).reshape(-1,3)
 parts['cut_face']=join([fc,dict(v=V.reshape(-1,3),f=np.r_[np.c_[a,a+1,a+2],np.c_[a+1,a+3,a+2]],n=np.repeat([[0,0,1.]],n*4,0),c=cc)])
-def knot(p):return smin(rc(p,(0,2.05,0),(0,1.55,0),.045,.06),rc(p,(0,1.62,0),(0,1.52,0),.085,.075),.06)
-kv,kt,kn=surf(knot,(-.2,1.35,-.2),(.2,2.2,.2),.02);kf=fibres(knot,kv,kt,520,.34,.0066,.003,G,dirs,seg=6,loose=.04);kd=fibres(knot,kv,kt[kv[kt].mean(1)[:,1]<1.6],60,.5,.0066,.004,G,lambda p:np.full(len(p),-np.pi/2)+R.normal(0,.3,len(p)),seg=6,loose=.0)
-parts['knot']=join([dict(v=kv-kn*.005,f=kt,n=kn,c=fcol(kv,'#8a6c30')),cl(kf)])
-def ring(p):
-    d=knot(p);A=[np.array([.40*np.cos(a),1.10+.46*np.sin(a),0]) for a in np.linspace(0,2*np.pi,25)]
-    for a,b in zip(A,A[1:]):d=smin(d,rc(p,a,b,.040,.040),.02)
-    return d
-rv,rt,rn=surf(ring,(-.6,.5,-.3),(.6,2.2,.3),.026);rf=fibres(ring,rv,rt,1500,.36,.0066,.003,G,dirs,seg=6,loose=.05)
-parts['ring']=join([dict(v=rv-rn*.005,f=rt,n=rn,c=fcol(rv,'#8a6c30')),cl(rf)])
 save('nest.glb',parts);print({k:len(p['f']) for k,p in parts.items()})
