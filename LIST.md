@@ -39,6 +39,7 @@ aircon, brasspot, cement, chair, crate, jerry (jerrycan), lifebuoy (has real wri
 dog_remake_props.glb.xz: lantern, fan, sofa, table, vases, roots, frame, clock, clay pot, diya, bed, boulder (Poly Haven CC0); cow by Josue Boisvert, Sketchfab, CC BY 4.0, changed
 w_nest (weaver nest: full, cut, knot, ring, helmet, far), w_palm (palmyra, fan leaves, paddy tuft and ear) .glb.xz: own models. Scripts in make/weaver
 w_robin1.glb.xz (sitting small bird: High-Per Realistic Europen Robin by SDPM Esare, Sketchfab, CC BY 4.0, changed), w_flyrest.glb.xz + w_flap.bin.xz + w_fly.webp.xz (flying small bird with 16 wing frames: bird fly by mr.film, Sketchfab, CC BY 4.0, changed). Coloured as male and female baya weaver in src/weaver.js
+w_nest v2 and w_bld.bin.xz: nest that is woven strip by strip (knot, ring, helmet, finished), own model
 
 ## surfaces. Photo surfaces, Poly Haven, CC0. n_ files are the matching bump and shine maps
 concrete, crack, floor, ground, leafy, n_concrete, n_crack, n_ground, n_leafy, n_painted, n_plate, n_rock, n_soil, n_tiles, n_wood, painted, plate, rock, rust, sand, soil, tiles, wood
