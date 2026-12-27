@@ -26,3 +26,4 @@ Read before every video and check the finished video against it. One line for ea
 | 2026-12-27 | people | Selvam tractor | the driver's hands stopped short of the steering wheel; it was not visible in wide stills | look at a driver's hands from above and from the side in close stills before any scene is built |
 | 2026-12-27 | script | Selvam tractor | a fixed-size far background used half of all triangles, so the full export was slow | keep far grass and trees few and large; check the triangle count and stay under about 5 million in a shot |
 | 2026-12-27 | animals | Duck egg farm | duckling looked like two balls, with a fold at the neck like an ear | look at small animals from the side in a close-up; smooth the neck of the model (make/duck/baby_smooth.py) |
+| 2026-12-27 | animals | Duck egg farm | fox eyes glowed like headlights | night eyes of an animal are small, dim discs; the face stays visible |
