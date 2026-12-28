@@ -14,6 +14,7 @@ Build: `python3 mkshots.py && python3 sync.py && python3 build.py`, look: `bash 
 Places: snowS (snowH, nestH), wolfHill, tunnel, denCut + denSky, iglooS, hallS (wedding hall) + candle, porchS + porchHut, homeS + dogBed, kitchenS (dosa), hayG + cow, streetS, banyanS, yard2, macro (giant straw), dayS, hot, stormS, nightSky, sky(day sunset storm dawn dusk).
 Living: mani, husky, beast (wolf, wolfpup, fur), bio, person(FX, place, name, action, x, y, z, turn, {options}).
 Trees, grass and reeds stand still. Only a shot that needs it (wind, storm, something that passes or touches them) returns `sway`: `sway:.5` whole shot, `sway:[1.2,3,.5]` only from 1.2 s to 3 s of the shot, soft start and stop. About .25 light breeze, .5 wind, 1 or more storm. sync.py lists these shots.
+Channel name on objects: `tag(parent,x,y,z,turn,width,colour)` on a wall, pot, box, vehicle or machine, `nameBoard(sc,x,y,z,turn,width)` = small wooden board. Then `node check_tags.js` must say PASS (mandatory, M43).
 A ready place must not look the same as in the last video: other colours, time of day, things, camera.
 
 Weaver bird set (2026-12-26): worlds_weaver.js = pond, paddySide, field, cutS, evening, nest(knot ring helmet nest cut), colony, thinnai, snake, bird (sit, fly), flyer, rib, carry, eggs, clayL. Use: `cp worlds_weaver.js extra_worlds.js; cp extra_weaver.json extra.json` (scale 4: 1 unit = 25 cm). tale_drawn.js = hand-drawn night tale (canvas): `cp tale_drawn.js tale.js`.
