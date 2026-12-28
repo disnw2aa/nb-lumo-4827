@@ -8,8 +8,8 @@ const shoreP=(sc,y,z,o={})=>{const r=rng(o.seed||3);const g=new T.PlaneGeometry(
 const hang=(sc,x,y,z,ry=0,n="leafA",tz=0,s=1)=>{const g=group(sc,x,y,z);g.rotation.set(tz,ry,-PI/2+.10,"YXZ");g.scale.setScalar(s);leaf(g,n);return g;};
 
 const FXA=FX;const V3=a=>V(...a);
-/* a tree part that swings from the leaf high above */
-const swing=(sc,amp=.03,w=1.6,ph=0,o={})=>{const H=o.py||9,g=group(sc,o.x||0,H,o.z||0);const c=group(g,0,-H,0);fx(t=>{const a=typeof amp==="function"?amp(t):amp;g.rotation.z=a*Math.sin(t*w+ph)+(o.lean?o.lean(t):0);g.rotation.x=a*.45*Math.sin(t*w*.73+ph+1);});return c;};
+/* a tree part that swings from the leaf high above. Still by default: give amp (about .03) only when wind, a bird or a hand moves it */
+const swing=(sc,amp=0,w=1.6,ph=0,o={})=>{const H=o.py||9,g=group(sc,o.x||0,H,o.z||0);const c=group(g,0,-H,0);fx(t=>{const a=typeof amp==="function"?amp(t):amp;g.rotation.z=a*Math.sin(t*w+ph)+(o.lean?o.lean(t):0);g.rotation.x=a*.45*Math.sin(t*w*.73+ph+1);});return c;};
 const stemL=()=>gm("stemL",()=>new T.MeshStandardMaterial({color:"#8fae4c",roughness:.5,side:T.DoubleSide,emissive:"#24380a",emissiveIntensity:.5}));const tip=(p,n="leafA",ry=.35)=>{const g=new T.PlaneGeometry(.16,4.6,4,30),a=g.attributes.position;for(let i=0;i<a.count;i++){const v=(a.getY(i)+2.3)/4.6,x=a.getX(i);const w=.10+.95*Math.sin(Math.min(1,v*1.4)*PI/2);a.setXYZ(i,x*w+.16*v*v,1.86+v*4.6,-Math.abs(x)*.5*w-.05*v);}g.computeVertexNormals();mesh(g,stemL(),0,0,.02,p);return hang(p,.75,9.35,-.15,ry,n,.10);};
 /* turn a bird: beak along Z, back along Y */
 const aim=(g,Z,Y)=>{const z=V3(Z).normalize(),y=V3(Y);y.addScaledVector(z,-y.dot(z)).normalize();const x=y.clone().cross(z);g.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,z));};

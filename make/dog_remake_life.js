@@ -1,6 +1,6 @@
 /* real models: scanned trees, bushes and grass, Blender houses and palms, and people with bones */
 import {T,PI,V,group,rng,mesh,inst} from "./lib.js";import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";import {MeshoptDecoder} from "three/addons/libs/meshopt_decoder.module.js";import {clone} from "three/addons/utils/SkeletonUtils.js";
-export const SW={value:.3},STM={value:0};
+export const SW={value:0},STM={value:0};
 /* grass, leaves and palm fronds move in the wind; stronger with SW */
 const SWD=new WeakSet();function sway(m){if(SWD.has(m))return m;SWD.add(m);const f=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{f&&f.call(m,s,r);s.uniforms.uSw=SW;s.uniforms.uSt=STM;s.vertexShader=s.vertexShader.replace("#include <common>","#include <common>\nuniform float uSw,uSt;").replace("#include <project_vertex>",`vec4 wsw=vec4(transformed,1.);
 #ifdef USE_INSTANCING
