@@ -1,4 +1,5 @@
 import {T,PI,V,lerp,clamp,sm,rng,stone,std,mesh,group,box,inst,lathe,ctex,tex,RB as RB2} from "./lib.js";
+import {eleph,path,beeH,swarm,grove,bunches} from "./ele.js";
 import {mergeVertices} from "three/addons/utils/BufferGeometryUtils.js";
 import {duck,fish,foxA,STR,XT} from "./farm.js";import {part,many,nest,nests,leaf,palmyra,farPalms,paddy,bird,snake,BEAK,build,onNest,outer,legs} from "./weaver.js";import {seedDrill,sprayer,trolley,liftLever,tractor,plough,bigTyre,roadTyre,gearG,bevG,shaft,bearing,MT as TMt,PV} from "./tractor.js";import {wisp,puffs} from "./steam.js";import {TM,SKY,lime,mk,mki,mat,sky,sea} from "./world.js";import {nat,natMany,person,hgt,natGeo,SW} from "./life.js";
 export const FX=[],IMG={};export {TM};
