@@ -11,3 +11,5 @@ h=[x for x in T if x>=10.8];print(len(T),'shots, avg',round((E-10.9)/len(h),2),'
 open('t1','w').write(' '.join(f'{a+(b-a)*.72:.2f}' for a,b in zip(T,T[1:]+[E])))
 # plants stand still unless the shot asks for it: each shot named here needs a reason that is seen or said
 B=re.split(r'^S2\(',R,flags=re.M)[1:];W=[b.split(',')[0] for b in B if re.search(r'\bsway:',b)];print('plants move in',len(W),'of',len(B),'shots:',' '.join(W) or 'none')
+M=json.load(open('meta.json'));s=M.get('sub');k=M.get('ask',s-12 if s else E-3.4);b=M.get('bars') or [int(k*x+.5) for x in((.35,.7) if k>100 else (.45,))]
+print('subscribe bar at',[x for x in b if x>=11 and x+2.6<=k]+([round(s-.85,2)] if s else []),'(its tap .85 s later; other times: meta.json bars)')
