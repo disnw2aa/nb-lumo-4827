@@ -35,3 +35,4 @@ Get one only when a script needs it: `python3 scripts/find_model.py get UID file
 | dolphin | 4bb04fa58d6846938e07bb38507e3f3a | Bottlenose Dolphin by popcornbag | CC Attribution | swims, bones |
 | snake | b386cde691a5419b847b2730ac652371 | Snake Animate by yaman.serhan | CC Attribution | moves, bones; patterned, 240k faces: make lighter |
 | udumbu (monitor) | 4e7600fafc8e41fca9cb00f3fa1b3f8d | Dragon De Komodo by loopstation | CC Attribution | no bones; komodo shape, make the skin lighter |
+| termite | 67e90353d11243318e7d63c3be1cfd2d | Termite by MotionReel | CC Attribution | used, changed: worker made from the soldier; credit https://sketchfab.com/3d-models/termite-67e90353d11243318e7d63c3be1cfd2d |
