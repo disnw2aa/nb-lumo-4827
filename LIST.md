@@ -25,6 +25,7 @@ biologist.glb.xz: scientist, brown checked shirt, green pants; actions crawl, ea
 extra actions, beside the normal files (same person; use the file name in cast.json): kutty_pet (pet, hello, ease; kneels and pets a dog), meena_spread (spread, ease; dosa), paatti_lay (lay, ease; lays a blanket), thatha_sit (sit, ease). MakeHuman CC0
 paatti_flower.glb.xz: grandmother strings jasmine, sitting (flower, ease). MakeHuman CC0
 muthu.glb.xz: Muthu, Selvam's friend, clean-shaven, smiling, orange checked shirt, brown pants (laugh, ease). selvam_drive, selvam_shirt_drive: Selvam sitting on the tractor (drive, drivelev = pulls the lift lever, ease). mani_laugh: Mani laughing and pointing (laugh, ease). MakeHuman CC0
+| kutty_hammer, paatti_press | boy Kutty with a hammer stroke; Paatti presses a wall switch (sparrow house) | hammer, press, ease |
 
 ## nature/nature.glb (one file, parts by name). Own Blender models; tree and bush are scans (Poly Haven, CC0)
 palmA, palmB (close), palmF (far), tree, bush, houseA, houseB (tiled houses), houseC (two floors), tower6 (six floors), hut + hutroof
