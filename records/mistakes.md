@@ -40,3 +40,4 @@ Read before every video and check the finished video against it. One line for ea
 | 2026-12-29 | camera | Weaver bird nest | a part that leaves the hand or beak flew out of the picture in 0.1 s, so nobody saw it | look at stills every 0.1-0.2 s of each quick action; the thing that moves stays in the picture at least 0.6 s |
 | 2026-12-31 | animals | Sparrow house | flying birds stayed yellow: the flyer function did not pass the colour kind on | look at every flying bird in one close still before building the shots |
 | 2026-12-31 | people | Sparrow house | the boy made hammer strokes with an empty hand | give every work action its tool (holdHammer) and put the nail where the head lands, measured in code |
+| 2026-12-31 | camera | Sparrow house | first camera plan was a push in for 28 of 38 shots | write move, height and side of every shot before building and run check_camera.js on the first build |
