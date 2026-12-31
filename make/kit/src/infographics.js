@@ -18,7 +18,7 @@ const BIG=new Set(["counter","compare","force","timeline","checklist","map","ver
 export function createInfographics(o={}){
  const W=1080,H=1920,safe={x0:50,x1:1030,y0:240,y1:1450,xLow:950,yLow:1000,...o.safe},head=o.head||"B",body=o.body||"A",items=[],limit=o.limit??18;
  /* places that must stay free: the top watermark, and the subscribe bar while it shows */
- const keep=[{x:40,y:150,w:380,h:80},...(o.keepOut||[])],subs=o.subscribeAt??[20,40,60,80,100,120];
+ const keep=[{x:40,y:150,w:380,h:80},...(o.keepOut||[])],subs=o.subscribeAt??globalThis.SUBS??[20,40,60,80,100,120];
  const font=(c,s,w=800,f=head)=>{c.font=`${w} ${s}px ${f}`;};
  const width=(c,t,s,f=head,w=800)=>{font(c,s,w,f);return c.measureText(t).width;};
  const fit=(c,t,s,max,f=head,w=800)=>{const v=width(c,t,s,f,w);return v>max?s*max/v:s;};

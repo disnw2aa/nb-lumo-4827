@@ -8,7 +8,7 @@ Start a new video from here, never from an empty folder: `bash scripts/start_vid
 | head.js | text boards (tx), camera moves, blanket, straw, puddle, damp, wind |
 | s1.js | the shots. The ones in it are only a demo of every place: delete them and write the shots of the new script |
 | camfix.js | cameras changed after check_camera.js |
-| meta.json, cues.json, words.json, script.txt, events.py | name and length, time map, word times, script, sounds of the new video |
+| meta.json, cues.json, words.json, script.txt, events.py | name and length ("sub" = time of the spoken word subscribe, "ask" = start of the share line, so that the bar taps on the word), time map, word times, script, sounds of the new video |
 
 Build: `python3 mkshots.py && python3 sync.py && python3 build.py`, look: `bash r.sh out .4 6 "1 4 7" 300`.
 Places: snowS (snowH, nestH), wolfHill, tunnel, denCut + denSky, iglooS, hallS (wedding hall) + candle, porchS + porchHut, homeS + dogBed, kitchenS (dosa), hayG + cow, streetS, banyanS, yard2, macro (giant straw), dayS, hot, stormS, nightSky, sky(day sunset storm dawn dusk).
