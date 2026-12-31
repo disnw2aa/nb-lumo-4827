@@ -41,3 +41,4 @@ Read before every video and check the finished video against it. One line for ea
 | 2026-12-31 | animals | Sparrow house | flying birds stayed yellow: the flyer function did not pass the colour kind on | look at every flying bird in one close still before building the shots |
 | 2026-12-31 | people | Sparrow house | the boy made hammer strokes with an empty hand | give every work action its tool (holdHammer) and put the nail where the head lands, measured in code |
 | 2026-12-31 | camera | Sparrow house | first camera plan was a push in for 28 of 38 shots | write move, height and side of every shot before building and run check_camera.js on the first build |
+| 2026-12-31 | animals | Sparrow house | birds, crow and cat stood in the air or on nothing; the crow's head was inside the box | for every standing animal check the feet and the head in a large still (0.7 scale), not only in small sheets; use roofY and the wall top |
