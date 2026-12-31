@@ -59,6 +59,7 @@ husky, wolf, wolfpup .glb.xz: same skeleton and actions (lie, liepeek, sleep, wa
 d_duck.bin, d_duckling.bin + d_white, d_brown, d_yellow .webp (.xz): white duck, brown duck, yellow duckling with bones, moved by code in kit/src/farm.js (stand, walk, swim, eat, look). Duck: Redhead Duck by Innovation Studio, Sketchfab, CC BY 4.0, changed
 d_fox.glb.xz: red fox, walk and dig by code (foxA). Fox-rigged by freddy1231, Sketchfab, CC BY 4.0, changed
 d_fish.bin + d_fish.webp (.xz): silver pond fish, swims by code. Scan from ffish.asia / floraZia.com, CC0
+| cat, crow | orange cat that walks and reaches with a paw (cat Walk by Erina eka syaharani, CC BY 4.0, changed); standing crow, also used as myna (Crow by zixisun02, CC BY 4.0, changed). Code: make/kit/src/sparrow.js catG, crowG | walk, reach, look |
 
 ## make
 kit: starter kit for every new video, see its README.md
