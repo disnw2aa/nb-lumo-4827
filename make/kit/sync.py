@@ -3,7 +3,7 @@ E=json.load(open('meta.json'))['end']
 R=open('reel_shots.js').read()
 s=open('src/shots.js').read();s=s[:s.index('//SHOTS')]+'//SHOTS\n'+R.replace("const S2=SH0;",open('camfix.js').read()+"const S2=(t,f)=>SH0(t,(a,b)=>{const o=f(a,b);if(CAMFIX[t])o.cam=CAMFIX[t];return o;});");open('src/shots.js','w').write(s)
 T=[float(x) for x in re.findall(r'^S2\(([\d.]+),',R,re.M)];json.dump(T,open('times.json','w'))
-iv=sorted((float(a),float(b)) for a,b in re.findall(r'\["(?:b|p|x|v)","[^"]*",([\d.]+),([\d.]+)',R));c=e=0;gaps=[]
+iv=sorted((float(a),float(b)) for a,b in re.findall(r'\["(?:b|p|x|v|m)","[^"]*",([\d.]+),([\d.]+)',R));c=e=0;gaps=[]
 for a,b in iv:
     if a>e+6:gaps.append((e,a))
     c+=max(0,b-max(a,e));e=max(e,b)
