@@ -52,9 +52,9 @@ def stubble(s,grey=0,n=5200,ln=(.0022,.0042),low=.075):
         if p.y>hy-.012 or no.z<-.75:continue
         d=(V((dx*.2,0,-1))+V((q.uniform(-.3,.3),0,0))).normalized();l=q.uniform(*ln);roots.append(([p+no*(.0002+.0009*math.sin(k/3*1.6))+d*l*k/3 for k in range(4)],.0006,d.cross(no).normalized()))
     m=mat(s.n+'beard',col=[c_*(1 if grey else .4) for c_ in s.hc],rough=.9,spec=.05);o=strands('beard',roots,m);o['kind']='head';s.o.append(o);return o
-def saree(name,body,dot,border,motif):
+def saree(name,body,dot,border,motif,blouse=None):
     """saree + pallu + blouse colours made fresh"""
     import cloth as C
     n,y,x,w=C.n,C.y,C.x,C.weave()
     c=np.ones((n,n,3))*np.array(body);c[(((x+((y//64)%2)*32)%64-32)**2+(y%64-32)**2)<22]=dot;h=np.zeros((n,n),bool);h[int(.90*n):int(.985*n)]=1;z=(np.abs((x%48)-24)+np.abs(((y-int(.9*n))%int(.085*n))-int(.0425*n)))<20;c[h]=border;c[h&z]=motif;C.sv('saree_'+name,c*w)
-    c=np.ones((n,n,3))*np.array(body);c[(((x+((y//40)%2)*32)%64-32)**2+((y%40-20)*1.6)**2)<30]=dot;e=np.minimum(x,n-1-x)<100;c[e]=border;z=(np.abs((x%100)-50)+np.abs((y%50)-25)*1.8)<38;c[e&z]=motif;C.sv('pallu_'+name,c*w);C.sv('blouse_'+name,w*np.array(motif)*np.ones((n,n,1)))
+    c=np.ones((n,n,3))*np.array(body);c[(((x+((y//40)%2)*32)%64-32)**2+((y%40-20)*1.6)**2)<30]=dot;e=np.minimum(x,n-1-x)<100;c[e]=border;z=(np.abs((x%100)-50)+np.abs((y%50)-25)*1.8)<38;c[e&z]=motif;C.sv('pallu_'+name,c*w);C.sv('blouse_'+name,w*np.array(blouse or motif)*np.ones((n,n,1)))
