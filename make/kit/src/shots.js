@@ -1,3 +1,5 @@
+import {actor,walkP} from "./pose.js";
+import {hen,hgo,pecks,HSTEP} from "./hen.js";
 import {termite,crowd,queen,moundGeo,nodules,STEPT,ballG} from "./termite.js";
 import {catG,crowG,STEP} from "./sparrow.js";
 import {T,PI,V,lerp,clamp,sm,rng,stone,std,mesh,group,box,inst,lathe,ctex,tex,RB as RB2} from "./lib.js";

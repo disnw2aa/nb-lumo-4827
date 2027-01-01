@@ -9,7 +9,7 @@ const SWD=new WeakSet();function sway(m){if(SWD.has(m))return m;SWD.add(m);const
 wsw=instanceMatrix*wsw;
 #endif
 wsw=modelMatrix*wsw;{float a=wsw.y<1.2?wsw.y*.16:.12+min(wsw.y,9.)*.022;float g=sin(uSt*1.9+wsw.x*.55+wsw.z*.4)+.5*sin(uSt*4.3+wsw.x*1.9+wsw.y*2.1);wsw.x-=a*uSw*(g+uSw*.9);wsw.y-=a*uSw*.25*abs(g);}vec4 mvPosition=viewMatrix*wsw;gl_Position=projectionMatrix*mvPosition;`);};m.customProgramCacheKey=()=>"sway"+m.type+(m.vertexColors?1:0);return m;}
-const N={},P={};export const LFX=[];const buf=s=>Uint8Array.from(atob(s.split(",")[1]),c=>c.charCodeAt(0)).buffer;
+const N={},P={};export const PPL=P;export const LFX=[];const buf=s=>Uint8Array.from(atob(s.split(",")[1]),c=>c.charCodeAt(0)).buffer;
 /* new colour for a piece of clothing or a coat: folds, checks and borders stay. "#hex" dyes the main colour of the picture, "=#hex" is one plain colour */
 function dye(m,c){if(c[0]==="="){m.map=null;m.color.set(c.slice(1));m.roughness=.85;m.needsUpdate=true;return;}if(!m.map){m.color.set(c);return;}
  const im=m.map.image,w=im.width,h=im.height,cv=document.createElement("canvas");cv.width=w;cv.height=h;const x=cv.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0);const D=x.getImageData(0,0,w,h),d=D.data;const to=new T.Color(c).convertLinearToSRGB(),R=to.r*212,G=to.g*212,B=to.b*212;

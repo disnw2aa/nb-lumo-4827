@@ -62,6 +62,7 @@ d_fox.glb.xz: red fox, walk and dig by code (foxA). Fox-rigged by freddy1231, Sk
 d_fish.bin + d_fish.webp (.xz): silver pond fish, swims by code. Scan from ffish.asia / floraZia.com, CC0
 | cat, crow | orange cat that walks and reaches with a paw (cat Walk by Erina eka syaharani, CC BY 4.0, changed); standing crow, also used as myna (Crow by zixisun02, CC BY 4.0, changed). Code: make/kit/src/sparrow.js catG, crowG | walk, reach, look |
 | termite, mound | termite worker and soldier (Termite by MotionReel, CC BY 4.0, changed); queen, 6 ft mound whole and cut open with nest, broken wall, fungus garden (own work). Code: make/kit/src/termite.js, make/kit/worlds_mound.js | walk, carry a mud ball, crowd, breathe |
+| c_hen, c_henL + c_brown, c_dark, c_gold, c_white .webp (.xz) | hen with bones, near and far version, 4 feather colours. Chicken by pooiloui2, Sketchfab, CC BY 4.0, changed: https://sketchfab.com/3d-models/chicken-98830a78e8c54354a7fbe5ca8346fbf9. Code make/kit/src/hen.js, script make/hen/hen.py | stand, walk, sit, sleep, peck, scratch |
 
 ## make
 kit: starter kit for every new video, see its README.md
@@ -78,3 +79,4 @@ kit: worlds_weaver.js v2
 weaver.js v2: feathers, gripping legs, building nest
 shots.js: duck, tractor and weaver links together again
 weaver.js: works again with only the palm (duck set)
+kit: worlds_chicken.js (wheeled hen coop with lever, nest box, brick house yard, coconut grove, vegetable garden, soil cut open, tractor field), src/pose.js (any saved person moved by code)

@@ -7,7 +7,7 @@ iv=sorted((float(a),float(b)) for a,b in re.findall(r'\["(?:b|p|x|v|m)","[^"]*",
 for a,b in iv:
     if a>e+6:gaps.append((e,a))
     c+=max(0,b-max(a,e));e=max(e,b)
-h=[x for x in T if x>=10.8];print(len(T),'shots, avg',round((E-10.9)/len(h),2),'coverage',round(c/(E-5),3),'gaps',gaps)
+h=[x for x in T if x>=10.8];print(len(T),'shots, avg',round((E-10.9)/max(1,len(h)),2),'coverage',round(c/(E-5),3),'gaps',gaps)
 open('t1','w').write(' '.join(f'{a+(b-a)*.72:.2f}' for a,b in zip(T,T[1:]+[E])))
 # plants stand still unless the shot asks for it: each shot named here needs a reason that is seen or said
 B=re.split(r'^S2\(',R,flags=re.M)[1:];W=[b.split(',')[0] for b in B if re.search(r'\bsway:',b)];print('plants move in',len(W),'of',len(B),'shots:',' '.join(W) or 'none')

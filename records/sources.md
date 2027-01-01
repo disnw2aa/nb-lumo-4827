@@ -23,7 +23,7 @@ Get one only when a script needs it: `python3 scripts/find_model.py get UID file
 | cow | c5782e43dcf442718a25b49bed00f582 | Cow frame test by Nyilonelycompany | CC Attribution | bones, horns; black and white, recolour the patches brown |
 | cow | 99d333e3b4e4470a8d7d38436489c001 | Cow by Josué Boisvert | CC Attribution | no bones; brown and white, good look |
 | ox | edcd0d2bd8ba4294b49cb9092c21a30e | Boi Zebu/ bull Zebu by plinioranhel | CC Attribution | no bones; real zebu with hump; cut off the grass stand and turn upright |
-| hen | 98830a78e8c54354a7fbe5ca8346fbf9 | Chicken by pooiloui2 | CC Attribution | no bones; very real |
+| hen | 98830a78e8c54354a7fbe5ca8346fbf9 | Chicken by pooiloui2 | CC Attribution | used and saved with bones: animals/c_hen |
 | duck | 14f196c232d14b4d819c9377463169ff | Redhead Duck by Innovation Studio | CC Attribution | no bones; real museum bird; cut off the wooden stand |
 | eagle | 8fb150270adb45aa9653e857f3fa351b | animated EAGLE by Asim3d | CC Attribution | flies, bones; recolour the body chestnut for a brahminy kite (Garudan) |
 | hawk | a0154c1dde464e54a8017998c1afd4f3 | Red-tailed Hawk by Innovation Studio | CC Attribution | no bones; sits on a post |
