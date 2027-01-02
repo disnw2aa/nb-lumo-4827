@@ -95,6 +95,9 @@ def _words(path, script, lang, piece, quiet):
             if w[0] < s < w[1] <= e + .05: w[1] = s
         if k and W[k - 1][1] > w[0]: W[k - 1][1] = max(W[k - 1][0] + .02, w[0])
         last = w[1]
+    for k, w in enumerate(W):                         # a very short word gets the voice right after it
+        y = min([W[k + 1][0] if k + 1 < len(W) else T] + [s for s, e in G if s > w[1] - .02][:1])
+        if w[1] - w[0] < .15 and 0 < y - w[1] < .6: w[1] = y
     W = [[round(float(s), 2), round(float(max(e, s + .02)), 2), t] for s, e, t in W]
     # big gap: voice without any word for longer than 2.5 s
     mid = np.array([0.] + [t for w in W for t in (w[0], w[1])] + [T]); big = []
@@ -143,15 +146,22 @@ def fit(W, script_words):
             i -= 1; j -= 1
         elif d == 1: i -= 1
         else: j -= 1
+    sure = [False] * n; k = 0                          # a letter counts as heard only inside a row of 4 or more that fit: single letters fit anywhere
+    while k < n:
+        if hit[k] is None: k += 1; continue
+        q = k + 1
+        while q < n and hit[q] is not None and hit[q] == hit[q - 1] + 1: q += 1
+        if q - k >= 4: sure[k:q] = [True] * (q - k)
+        k = q
     R = []; g = {}
     for k, (c, w) in enumerate(A): g.setdefault(w, []).append(k)
     ks = [k for k in range(n) if hit[k] is not None]
     if not ks: raise TinyFail('voice and script do not match')
     ts = [B[hit[k]][1] for k in ks]; te = [B[hit[k]][2] for k in ks]
     for w in range(len(script_words)):
-        K = g[w]; h = [k for k in K if hit[k] is not None]; sure = len(h) / len(K)
+        K = g[w]; h = [k for k in K if hit[k] is not None]; sr = sum(sure[k] for k in K) / len(K)
         if not h: R.append((None, None, 0.)); continue
-        s = B[hit[h[0]]][1] - .055 * (h[0] - K[0]); e = B[hit[h[-1]]][2] + .055 * (K[-1] - h[-1]); R.append((s, e, sure))
+        s = B[hit[h[0]]][1] - .055 * (h[0] - K[0]); e = B[hit[h[-1]]][2] + .055 * (K[-1] - h[-1]); R.append((s, e, sr))
     return R
 def heard(R):
     """share of the script that was heard, and the longest run of script words that was not"""
@@ -162,7 +172,7 @@ def heard(R):
 def timed(path, script_words, lang='ta', least=.6, longest=9, quiet=False):
     """(start, end, sureness) of every word of the known script. TinyFail when too little of the script, or a long piece of it, was not heard"""
     W = words(path, ' '.join(script_words), lang, quiet=quiet); R = fit(W, script_words); h, run = heard(R)
-    if h < least or run > longest: raise TinyFail(f'heard only {h:.0%} of the script, longest missing piece {run} words')
+    if h < least or run > longest: x = TinyFail(f'heard only {h:.0%} of the script, longest missing piece {run} words'); x.heard = h; raise x
     if not quiet and run > 3: print(f'CHECK: {run} script words in a row were not heard', flush=True)
     R = [None if r[0] is None else [r[0], r[1], r[2]] for r in R]; i = 0; end = max(w[1] for w in W)
     while i < len(R):                                 # a few words not heard: share the time between their neighbours

@@ -80,3 +80,5 @@ weaver.js v2: feathers, gripping legs, building nest
 shots.js: duck, tractor and weaver links together again
 weaver.js: works again with only the palm (duck set)
 kit: worlds_chicken.js (wheeled hen coop with lever, nest box, brick house yard, coconut grove, vegetable garden, soil cut open, tractor field), src/pose.js (any saved person moved by code)
+
+- make/stt: speech to text (TinyASR), word times of a voice for all video skills, with README
